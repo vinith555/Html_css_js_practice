@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            height: 100px;
+            width: 100px;
+            background-color: red;
+            transform: translateX(100px);        
+            transition: transform 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="myBox"></div>
+    <button onclick="displayBox()">Click Me</button>
+    <script>
+        var bool = false;
+        function displayBox(){
+            bool = !bool;
+            if(bool)
+            document.getElementById("myBox").classList.add("box");
+            else
+            document.getElementById("myBox").classList.remove("box");
+        }
+    </script>
+</body>
+</html>

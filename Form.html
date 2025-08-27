@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+</head>
+<body>
+  <h2>My To-Do List</h2>
+  
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button onclick="addTask()">Add Task</button>
+  
+  <p id="msg"></p>
+  
+  <ul id="taskList"></ul>
+  
+  <script>
+    var list = [];
+    var ul = document.getElementById("taskList");
+
+    function addTask() {
+        let inpu = document.getElementById("taskInput");
+        if (inpu.value.trim() !== "") {
+            list.push(inpu.value.trim());
+            inpu.value = "";
+            document.getElementById("msg").innerText = ""; 
+            display();
+        } else {
+            document.getElementById("msg").innerText = "The task is empty";
+            document.getElementById("msg").style.color = "red";
+        }
+    }
+
+    function display() {
+        ul.innerHTML = ""; 
+        for (let i = 0; i < list.length; i++) {
+            ul.innerHTML += `<li>${list[i]} 
+              <button onclick="deleteTask(${i})">Delete</button></li>`;
+        }
+    }
+
+    function deleteTask(index) {
+        list.splice(index, 1);
+        display(); 
+    }
+  </script>
+</body>
+</html>

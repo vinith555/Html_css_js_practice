@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background-color: #333;
+            color: white;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <button onclick="movePrev()">Prev</button>
+        <img id="im" src="" alt="slider image">
+        <button onclick="moveNext()">Next</button>
+    </div>
+
+    <script>
+        var images = [
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTuyNaFq7H-lT1-myUjy5CQFRENziP07QnBg&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnr9Y7MRSiTdOwOuH5Lvld0-ELkzD679-2HQ&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBP6mck06jxynSN-KjgTJcbTbwygd1RVH0sg&s"
+        ];
+
+        var dis = document.getElementById("im");
+        var i = 0;
+        dis.src = images[i];
+        setInterval(() => {
+            moveNext();
+        }, 3000);
+
+        function movePrev() {
+            i--;
+            if (i < 0) i = images.length - 1;
+            dis.src = images[i];
+        }
+
+        function moveNext() {
+            i++;
+            if (i >= images.length) i = 0;
+            dis.src = images[i];
+        }
+    </script>
+</body>
+</html>

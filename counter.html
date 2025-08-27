@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Counter: <span id="val"></span></h1>
+        <button onclick="increment()">Incrment +</button>
+        <button onclick="decrement()">Decrement -</button>
+    </div>
+    <script>
+        var count = 0;
+        var dis = document.getElementById("val");
+        dis.innerText = `${count}`;
+        function increment(){
+            count++;
+            dis.innerText = `${count}`;
+        }
+        function decrement(){
+            if(count == 0){
+                window.alert("Counter cannot be negative!");
+                return;
+            }
+            count--;
+            dis.innerText = `${count}`;
+        }
+    </script>
+</body>
+</html>
